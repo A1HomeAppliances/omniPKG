@@ -7,7 +7,6 @@ set -euo pipefail
 # Already installed? Nothing to do.
 if command -v jq >/dev/null 2>&1; then
     echo "jq is already installed: $(jq --version)"
-    exit 0
 fi
 
 # Use sudo only when not root.
