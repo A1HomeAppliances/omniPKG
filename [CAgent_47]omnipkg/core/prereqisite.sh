@@ -48,7 +48,7 @@ install_jq() {
             pkg install -y jq
         else
             $SUDO pkg install -y jq
-        fi
+        fi    exit 1
     else
         return 1
     fi
@@ -62,6 +62,14 @@ else
 fi
 
 JSON_FILE="core/prereqisite.json"
+
+if [[ -f "$JSON_FILE" ]]; then
+    echo "json detected"
+else
+    echo "prereqisite.json file does not exists"
+    exit 1
+fi
+
 # root OR user
 if [ "$(id -u)" -eq 0 ]; then
     MODE="root"
