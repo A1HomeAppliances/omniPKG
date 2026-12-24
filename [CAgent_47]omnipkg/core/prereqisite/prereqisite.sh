@@ -49,7 +49,7 @@ install_jq() {
             pkg install -y jq
         else
             $SUDO pkg install -y jq
-        fi    exit 1
+        fi
     else
         return 1
     fi
