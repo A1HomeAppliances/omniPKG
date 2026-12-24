@@ -19,6 +19,7 @@ else
     exit 1
 fi
 
+# Install Jq For All Supported Package managers
 install_jq() {
     if command -v apt-get >/dev/null 2>&1; then          # Debian, Ubuntu, Mint, Kali, ...
         $SUDO apt-get update
