@@ -54,6 +54,8 @@ install_jq() {
     fi
 }
 
+clear
+
 if install_jq; then
     echo "jq installed: $(jq --version)"
 else
