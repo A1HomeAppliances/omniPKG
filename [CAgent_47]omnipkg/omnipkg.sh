@@ -2,8 +2,8 @@
 
 clear
 
-chmod +x core/prereqisite.sh
-./core/prereqisite.sh
+chmod +x core/prereqisite/prereqisite.sh
+./core/prereqisite/prereqisite.sh
 sleep 2
 
 if ! command -v python3 &> /dev/null; then
