@@ -89,7 +89,7 @@ echo -e "${CYAN}║${RESET}  ${BWhite} ╚═════╝ ╚═╝     ╚�
 echo -e "${CYAN}║${RESET}                                                                      "
 echo -e "${CYAN}╠══════════════════════════════════════════════════════════════╣${RESET}"
 echo -e "${CYAN}║${RESET}  ${GREEN}🌟 Universal Package Bootstrapper${RESET}                   "
-echo -e "${CYAN}║${RESET}  ${YELLOW}📌 ${CYAN}v2.5.9${RESET}                                             "
+echo -e "${CYAN}║${RESET}  ${YELLOW}📌 ${CYAN}v2.6.0${RESET}                                             "
 echo -e "${CYAN}╠══════════════════════════════════════════════════════════════╣${RESET}"
 echo -e "${CYAN}║${RESET}  ${BLUE}🐧  Author   :${RESET} CAgent_47                              "
 echo -e "${CYAN}║${RESET}  ${BLUE}📦  License  :${RESET} MIT                                   "
@@ -145,6 +145,16 @@ else
     exit 1
 fi
 
+echo "Do you want configure yay (AUR) In your system? (y/n)"
+read yay_configure
+if [[ "$yay_configure" == "Y" ]] || [[ "$yay_configure" == "y" ]]; then
+    echo "yay setup is running..."
+    chmod +x core/yay/setup.sh
+    ./core/yay/setup.sh
+else
+    echo "Ok Break your leg"
+fi
+
 # ---------- Clean system ----------
 echo -e "${BCyan}▶  Cleaning up...${RESET}"
 clean_cmd=$(python3 "$SCRIPT_DIR/core/cleanPKG.py" 2>/dev/null)
@@ -168,6 +178,6 @@ echo -e "${MAGENTA}╚═══════════════════�
 
 echo ""
 echo -e "${BCyan}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${RESET}"
-echo -e "${BGreen}    OmniPKG ${CYAN}v2.5.9${BGreen} - Made by CAgent_47${RESET}"
+echo -e "${BGreen}    OmniPKG ${CYAN}v2.6.0${BGreen} - Made by CAgent_47${RESET}"
 echo -e "${BCyan}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${RESET}"
 echo ""
