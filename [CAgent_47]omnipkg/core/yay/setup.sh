@@ -30,7 +30,7 @@ fi
 yay_url=$(jq -r '.yay_url' config.json)
 
 if [[ "$yay_url" == "https://aur.archlinux.org/yay.git" ]]; then
-  
+
     if ! command -v base-devel &> /dev/null; then
         if [[ "$USR" == root ]]; then
             pacman -Syu
@@ -40,7 +40,7 @@ if [[ "$yay_url" == "https://aur.archlinux.org/yay.git" ]]; then
             sudo pacman -S base-devel
         fi
     fi
-  
+
     git clone "$yay_url"
     cd yay || cd yay-bin
     makepkg -si
