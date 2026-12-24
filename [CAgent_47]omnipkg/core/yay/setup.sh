@@ -1,6 +1,10 @@
 #!/bin/bash
 
-
+if [ "$(id -u)" -eq 0 ]; then
+    USR="root"
+else
+    USR="sudo"
+fi
 
 
 if ! command -v git &> /dev/null; then
