@@ -72,11 +72,10 @@ else
     exit 1
 fi
 
-# root OR user
+# check root OR user
+MODE="sudo"
 if [ "$(id -u)" -eq 0 ]; then
     MODE="root"
-else
-    MODE="sudo"
 fi
 for pm in $(jq -r 'keys[]' "$JSON_FILE"); do
     if ! command -v "$pm" >/dev/null 2>&1; then
