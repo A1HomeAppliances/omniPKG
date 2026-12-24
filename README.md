@@ -2,10 +2,6 @@
 
 # 🐧 OmniPKG — Universal Package Bootstrapper
 
-**v2.6.0 is comming...**
-
-Trying to eliminate requirements
-
 **One script. Any distro. Any package manager. Zero manual hunting.**
 
 ![Version](https://img.shields.io/badge/version-v2.5.1-blue)
