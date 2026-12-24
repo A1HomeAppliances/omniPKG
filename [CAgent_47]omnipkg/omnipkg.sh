@@ -144,15 +144,21 @@ else
     [[ "$IS_ROOT" == false ]] && kill $SUDO_KEEPALIVE_PID 2>/dev/null
     exit 1
 fi
+if command -v pacman >/dev/null 2>&1; then
+    echo "Do you want configure yay (AUR) In your system? (y/n)"
+    read yay_configure
 
-echo "Do you want configure yay (AUR) In your system? (y/n)"
-read yay_configure
-if [[ "$yay_configure" == "Y" ]] || [[ "$yay_configure" == "y" ]]; then
-    echo "yay setup is running..."
-    chmod +x core/yay/setup.sh
-    ./core/yay/setup.sh
-else
-    echo "Ok Break your leg"
+    while [[ -z "$yay_configure" ]]; do
+        echo "Do you want configure yay (AUR) In your system? (y/n)"
+        read yay_configure
+    done
+    if [[ "$yay_configure" == "Y" ]] || [[ "$yay_configure" == "y" ]]; then
+        echo "yay setup is running..."
+        chmod +x core/yay/setup.sh
+        ./core/yay/setup.sh
+    else
+        echo "Ok Break your leg"
+    fi
 fi
 
 # ---------- Clean system ----------
