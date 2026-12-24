@@ -4,7 +4,7 @@
 
 **One script. Any distro. Any package manager. Zero manual hunting.**
 
-![Version](https://img.shields.io/badge/version-v2.5.1-blue)
+![Version](https://img.shields.io/badge/version-v2.6.0-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Shell](https://img.shields.io/badge/shell-bash-1f425f)
 ![Python](https://img.shields.io/badge/python-3-yellow)
@@ -35,6 +35,7 @@ Built for people who set up a new machine often and are tired of looking up inst
 
 ## ✨ What's New in v2.6.0
 
+- 🧩 **Optional yay (AUR) setup** — on systems with `pacman`, OmniPKG now asks whether to build and install `yay` after your packages are installed. See [yay Configuration](#-yay-aur-configuration).
 - 👤 **Root/non-root aware command selection (optimized)** — every package manager entry in `distroPKG.json` now carries two variants, `sudo` and `root`. A new `omnimodule.userMod()` helper checks `os.geteuid()` and picks the right one automatically, so the correct syntax is used whether you're running as a regular user or already as root.
 - 🗂️ **Config renamed & restructured** — the central config file is now `core/distroPKG.json`, read through the shared `omnimodule` (`loadJson`, `loopInDICT`, `userMod`) instead of separate ad-hoc scripts.
 - 🌍 **30 package managers supported** — including additions like `port` (MacPorts), `yay` / `paru` (AUR helpers), `slackpkg`, `pkg_add` (OpenBSD), `rpm-ostree`, and `prt-get` (CRUX), on top of the original 22.
@@ -59,7 +60,10 @@ Built for people who set up a new machine often and are tired of looking up inst
 │   ├── omnimodule.py                # Shared helpers: loadJson(), loopInDICT(), userMod()
 │   ├── updatePKG.py                 # Detects pkg manager & returns update command
 │   ├── prereqisite.json             # pkg manager commands ( sudo or root ) for installs prereqisite
-│   ├── prereqisite.sh               # install prereqisite execute the right command
+│   ├── prereqisite/
+│   │   └── prereqisite.sh           # Installs prerequisites with the right command
+│   ├── yay/
+│   │   └── setup.sh                 # Builds and installs yay from the AUR
 │   ├── installPKG.py                # Returns install command for detected pkg manager
 │   └── cleanPKG.py                  # Returns cleanup command for detected pkg manager
 ├── dockerfile/                     # Docker automation suite
@@ -80,6 +84,7 @@ Built for people who set up a new machine often and are tired of looking up inst
 ├── Guide/
 │   └── guid.html                   # Web-based project guide
 ├── Images/
+├── config.json                     # yay setup settings (yay_url)
 ├── README.md
 └── SECURITY.md
 ```
@@ -102,6 +107,37 @@ chmod +x omnipkg.sh
 
 ---
 
+## 🧩 yay (AUR) Configuration
+
+If `pacman` is available, OmniPKG asks this after the package installation step:
+
+```text
+Do you want configure yay (AUR) In your system? (y/n)
+```
+
+Answer `y` to run `core/yay/setup.sh`; any other answer skips it. The script:
+
+1. Installs `git` and `jq` if they are missing.
+2. Reads `yay_url` from `config.json` in the project root.
+3. Installs `base-devel`.
+4. Clones the repository and builds it with `makepkg -si`.
+
+```json
+{
+    "section": "install yay",
+    "yay_url": "https://aur.archlinux.org/yay.git"
+}
+```
+
+**Notes**
+
+- Run OmniPKG as a **regular user** for this step. `makepkg` refuses to run as root.
+- `pacman` and `makepkg` ask for confirmation, so stay at the keyboard.
+- The build only runs when `yay_url` is exactly the URL above.
+- Remove any existing `yay/` folder before running the setup again.
+
+---
+
 ## 🐋 Docker Automation
 
 Beyond general package bootstrapping, OmniPKG ships a self-contained Docker setup suite under `dockerfile/Dockerimage/`:
@@ -120,6 +156,7 @@ Beyond general package bootstrapping, OmniPKG ships a self-contained Docker setu
 | Python 3 | used by the `core/` and `engine-syntax/` scripts |
 | A supported package manager | 30 supported — see `distroPKG.json` |
 | sudo access (or root) | needed for system-level package installs |
+| Regular user with sudo | only for the optional yay setup (Arch-based systems) |
 
 ---
 
