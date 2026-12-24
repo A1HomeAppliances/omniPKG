@@ -76,17 +76,19 @@ fi
 MODE="sudo"
 if [ "$(id -u)" -eq 0 ]; then
     MODE="root"
+else
+    for pm in $(jq -r 'keys[]' "$JSON_FILE"); do
+`        if ! command -v "$pm" >/dev/null 2>&1; then
+            continue
+            # shellcheck disable=SC1009
+            echo "$pm installed on your device"
+        fi
+
+        cmd=$(jq -r --arg pm "$pm" --arg mode "$MODE" '.[$pm][$mode].prereqisite' "$JSON_FILE")
+
+        echo ">>> $pm detected: $cmd"
+        bash -c "$cmd"
+        break
+    done
+`
 fi
-for pm in $(jq -r 'keys[]' "$JSON_FILE"); do
-    if ! command -v "$pm" >/dev/null 2>&1; then
-        continue
-        # shellcheck disable=SC1009
-        echo "$pm installed on your device"
-    fi
-
-    cmd=$(jq -r --arg pm "$pm" --arg mode "$MODE" '.[$pm][$mode].prereqisite' "$JSON_FILE")
-
-    echo ">>> $pm detected: $cmd"
-    bash -c "$cmd"
-    break
-done
