@@ -28,20 +28,3 @@ if ! command -v jq &> /dev/null; then
 fi
 
 yay_url=$(jq -r '.yay_url' config.json)
-if [[ "$yay_url" == "https://aur.archlinux.org/yay.git" ]]; then
-  
-    if ! command -v base-devel &> /dev/null; then
-        if [[ "$USR" == root ]]; then
-            pacman -Syu
-            pacman -S base-devel
-        else
-            sudo pacman -Syu
-            sudo pacman -S base-devel
-        fi
-    fi
-  
-    git clone "$yay_url"
-    cd yay || cd yay-bin
-    makepkg -si
-
-fi
