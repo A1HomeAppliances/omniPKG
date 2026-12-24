@@ -19,6 +19,7 @@ else
     exit 1
 fi
 
+# Install Jq For All Supported Package managers
 install_jq() {
     if command -v apt-get >/dev/null 2>&1; then          # Debian, Ubuntu, Mint, Kali, ...
         $SUDO apt-get update
@@ -48,11 +49,13 @@ install_jq() {
             pkg install -y jq
         else
             $SUDO pkg install -y jq
-        fi
+        fi    exit 1
     else
         return 1
     fi
 }
+
+clear
 
 if install_jq; then
     echo "jq installed: $(jq --version)"
@@ -62,21 +65,31 @@ else
 fi
 
 JSON_FILE="core/prereqisite.json"
-# root OR user
+
+if [[ -f "$JSON_FILE" ]]; then
+    echo "json detected"
+else
+    echo "prereqisite.json file does not exists"
+    exit 1
+fi
+
+# check root OR user
+MODE="sudo"
 if [ "$(id -u)" -eq 0 ]; then
     MODE="root"
 else
-    MODE="sudo"
+    for pm in $(jq -r 'keys[]' "$JSON_FILE"); do
+`        if ! command -v "$pm" >/dev/null 2>&1; then
+            continue
+            # shellcheck disable=SC1009
+            echo "$pm installed on your device"
+        fi
+
+        cmd=$(jq -r --arg pm "$pm" --arg mode "$MODE" '.[$pm][$mode].prereqisite' "$JSON_FILE")
+
+        echo ">>> $pm detected: $cmd"
+        bash -c "$cmd"
+        break
+    done
+`
 fi
-for pm in $(jq -r 'keys[]' "$JSON_FILE"); do
-    if ! command -v "$pm" >/dev/null 2>&1; then
-        continue
-        echo "$pm installed on your device"
-    fi
-
-    cmd=$(jq -r --arg pm "$pm" --arg mode "$MODE" '.[$pm][$mode].prereqisite' "$JSON_FILE")
-
-    echo ">>> $pm detected: $cmd"
-    bash -c "$cmd"
-    break
-done
