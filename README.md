@@ -33,9 +33,9 @@ Built for people who set up a new machine often and are tired of looking up inst
 
 ---
 
-## ✨ What's New in v2.5.9
+## ✨ What's New in v2.6.0
 
-- 👤 **Root/non-root aware command selection** — every package manager entry in `distroPKG.json` now carries two variants, `sudo` and `root`. A new `omnimodule.userMod()` helper checks `os.geteuid()` and picks the right one automatically, so the correct syntax is used whether you're running as a regular user or already as root.
+- 👤 **Root/non-root aware command selection (optimized)** — every package manager entry in `distroPKG.json` now carries two variants, `sudo` and `root`. A new `omnimodule.userMod()` helper checks `os.geteuid()` and picks the right one automatically, so the correct syntax is used whether you're running as a regular user or already as root.
 - 🗂️ **Config renamed & restructured** — the central config file is now `core/distroPKG.json`, read through the shared `omnimodule` (`loadJson`, `loopInDICT`, `userMod`) instead of separate ad-hoc scripts.
 - 🌍 **30 package managers supported** — including additions like `port` (MacPorts), `yay` / `paru` (AUR helpers), `slackpkg`, `pkg_add` (OpenBSD), `rpm-ostree`, and `prt-get` (CRUX), on top of the original 22.
 - 🐋 **Full Docker automation suite** — a dedicated `dockerfile/Dockerimage/engine-syntax/` module set (`install.py`, `autoremove.py`, `setup-Repository.py`, `dchange.py`, `createjson.py`) that installs Docker itself, detects Dockerfile changes, and drives a full `docker-compose.yml` setup end to end.
@@ -43,7 +43,7 @@ Built for people who set up a new machine often and are tired of looking up inst
 - ⏳ **Live spinner & progress feedback**, unchanged from v2.0 — animated spinner and progress dots so you always know something's happening.
 - 🎨 **Refined terminal UI** — boxed banner, color-coded sections, cleaner status messages.
 - 🧹 **Automatic post-install cleanup** — orphaned packages and caches removed automatically per package manager.
-- 📦 **Automatic Install Prereqisites (git, curl, python3)**
+- 📦 **Automatic Install Prereqisites (jq, python3, curl)**
 
 > TUI polish and this document were put together with AI assistance. Core architecture, the package-manager logic, and the Docker automation modules were designed and implemented by the author.
 
@@ -128,6 +128,7 @@ Beyond general package bootstrapping, OmniPKG ships a self-contained Docker setu
 Open `core/distroPKG.json` and edit the `install` line for your package manager. Each entry has separate `sudo` and `root` blocks so the correct syntax is picked automatically:
 
 ```json
+{
     "apt": {
         "sudo": {
             "update": "sudo apt update && sudo apt full-upgrade -y",
@@ -151,6 +152,20 @@ Open `core/distroPKG.json` and edit the `install` line for your package manager.
             "install": "dnf install -y openssh-clients dos2unix ipython libnotify unrar wget python3-pip lolcat fortune cowsay btop",
             "clean": "dnf autoremove -y && dnf clean all"
         }
+    },
+    "pacman": {
+        "sudo": {
+            "update": "sudo pacman -Syu --noconfirm",
+            "install": "sudo pacman -S --noconfirm openssh tmux base-devel dos2unix ipython libnotify unrar wget python-pip lolcat cowsay fastfetch kate firefox spyder btop",
+            "clean": "sudo pacman -Rns $(pacman -Qdtq) --noconfirm 2>/dev/null || true && sudo pacman -Scc --noconfirm"
+        },
+        "root": {
+            "update": "pacman -Syu --noconfirm",
+            "install": "pacman -S --noconfirm openssh tmux dos2unix base-devel ipython libnotify unrar wget python-pip lolcat cowsay kate fastfetch firefox spyder btop",
+            "clean": "pacman -Rns $(pacman -Qdtq) --noconfirm 2>/dev/null || true && pacman -Scc --noconfirm"
+        }
+    }
+}
 ```
 
 Add or remove package names, save, and run `./omnipkg.sh` again.
