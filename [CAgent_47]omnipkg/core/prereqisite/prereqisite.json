@@ -112,7 +112,7 @@
         "root": { "prereqisite": "rpm-ostree install curl python3" }
     },
     "prt-get": {
-        "sudo": { "prereqisite": "sudo prt-get depinst git curl python3" },
-        "root": { "prereqisite": "prt-get depinst git curl python3" }
+        "sudo": { "prereqisite": "sudo prt-get depinst curl python3" },
+        "root": { "prereqisite": "prt-get depinst curl python3" }
     }
 }
