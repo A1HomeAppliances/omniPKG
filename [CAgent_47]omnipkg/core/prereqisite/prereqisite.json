@@ -68,8 +68,8 @@
         "root": { "prereqisite": "scoop install curl python" }
     },
     "pkgin": {
-        "sudo": { "prereqisite": "sudo pkgin -y install git curl python312" },
-        "root": { "prereqisite": "pkgin -y install git curl python312" }
+        "sudo": { "prereqisite": "sudo pkgin -y install curl python312" },
+        "root": { "prereqisite": "pkgin -y install curl python312" }
     },
     "opkg": {
         "sudo": { "prereqisite": "opkg install git curl python3" },
