@@ -60,8 +60,8 @@
         "root": { "prereqisite": "winget install -e --id cURL.cURL && winget install -e --id Python.Python.3.12" }
     },
     "choco": {
-        "sudo": { "prereqisite": "choco install -y git curl python3" },
-        "root": { "prereqisite": "choco install -y git curl python3" }
+        "sudo": { "prereqisite": "choco install -y curl python3" },
+        "root": { "prereqisite": "choco install -y curl python3" }
     },
     "scoop": {
         "sudo": { "prereqisite": "scoop install git curl python" },
