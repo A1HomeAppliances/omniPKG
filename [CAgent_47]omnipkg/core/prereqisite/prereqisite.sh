@@ -4,11 +4,6 @@
 # Installs jq using whichever package manager is available.
 set -euo pipefail
 
-# Already installed? Nothing to do.
-if command -v jq >/dev/null 2>&1; then
-    echo "jq is already installed: $(jq --version)"
-fi
-
 # Use sudo only when not root.
 if [[ "$EUID" -eq 0 ]]; then
     SUDO=""
