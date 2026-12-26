@@ -100,8 +100,8 @@
         "root": { "prereqisite": "paru -S --noconfirm curl python" }
     },
     "slackpkg": {
-        "sudo": { "prereqisite": "sudo slackpkg install git curl python3" },
-        "root": { "prereqisite": "slackpkg install git curl python3" }
+        "sudo": { "prereqisite": "sudo slackpkg install curl python3" },
+        "root": { "prereqisite": "slackpkg install curl python3" }
     },
     "pkg_add": {
         "sudo": { "prereqisite": "sudo pkg_add git curl python3" },
