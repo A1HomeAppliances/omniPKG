@@ -44,7 +44,7 @@ if [[ "$yay_url" == "https://aur.archlinux.org/yay.git" ]]; then
             sudo pacman -S base-devel
         fi
     fi
-
+    echo "cloning yay and configuration yay"
     git clone "$yay_url"
     cd yay || cd yay-bin
     makepkg -si
