@@ -88,8 +88,8 @@
         "root": { "prereqisite": "tdnf install -y curl python3" }
     },
     "port": {
-        "sudo": { "prereqisite": "sudo port install git curl python312" },
-        "root": { "prereqisite": "port install git curl python312" }
+        "sudo": { "prereqisite": "sudo port install curl python312" },
+        "root": { "prereqisite": "port install curl python312" }
     },
     "yay": {
         "sudo": { "prereqisite": "yay -S --noconfirm git curl python" },
