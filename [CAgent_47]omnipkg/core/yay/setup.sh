@@ -25,6 +25,8 @@ if ! command -v jq &> /dev/null; then
         sudo pacman -Syu
         sudo pacman -S jq
     fi
+else
+    echo "jq installed on your device"
 fi
 
 yay_url=$(jq -r '.yay_url' config.json)
