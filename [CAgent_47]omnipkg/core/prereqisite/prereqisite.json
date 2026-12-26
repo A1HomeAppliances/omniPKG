@@ -84,8 +84,8 @@
         "root": { "prereqisite": "urpmi --auto curl python3" }
     },
     "tdnf": {
-        "sudo": { "prereqisite": "sudo tdnf install -y git curl python3" },
-        "root": { "prereqisite": "tdnf install -y git curl python3" }
+        "sudo": { "prereqisite": "sudo tdnf install -y curl python3" },
+        "root": { "prereqisite": "tdnf install -y curl python3" }
     },
     "port": {
         "sudo": { "prereqisite": "sudo port install git curl python312" },
