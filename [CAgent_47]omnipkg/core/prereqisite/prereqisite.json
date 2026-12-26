@@ -1,63 +1,63 @@
 {
     "apt": {
-        "sudo": { "prereqisite": "sudo apt install -y git python3 curl" },
-        "root": { "prereqisite": "apt install -y git python3 curl" }
+        "sudo": { "prereqisite": "sudo apt install -y python3 curl" },
+        "root": { "prereqisite": "apt install -y python3 curl" }
     },
     "dnf": {
-        "sudo": { "prereqisite": "sudo dnf install -y git curl python3" },
-        "root": { "prereqisite": "dnf install -y git curl python3" }
+        "sudo": { "prereqisite": "sudo dnf install -y curl python3" },
+        "root": { "prereqisite": "dnf install -y curl python3" }
     },
     "pacman": {
-        "sudo": { "prereqisite": "sudo pacman -S --noconfirm git curl python" },
-        "root": { "prereqisite": "pacman -S --noconfirm git curl python" }
+        "sudo": { "prereqisite": "sudo pacman -S --noconfirm curl python" },
+        "root": { "prereqisite": "pacman -S --noconfirm curl python" }
     },
     "yum": {
-        "sudo": { "prereqisite": "sudo yum install -y git curl python3" },
-        "root": { "prereqisite": "yum install -y git curl python3" }
+        "sudo": { "prereqisite": "sudo yum install -y curl python3" },
+        "root": { "prereqisite": "yum install -y curl python3" }
     },
     "zypper": {
-        "sudo": { "prereqisite": "sudo zypper install -y git curl python3" },
-        "root": { "prereqisite": "zypper install -y git curl python3" }
+        "sudo": { "prereqisite": "sudo zypper install -y curl python3" },
+        "root": { "prereqisite": "zypper install -y curl python3" }
     },
     "apk": {
-        "sudo": { "prereqisite": "sudo apk add git curl python3" },
-        "root": { "prereqisite": "apk add git curl python3" }
+        "sudo": { "prereqisite": "sudo apk add curl python3" },
+        "root": { "prereqisite": "apk add curl python3" }
     },
     "xbps-install": {
-        "sudo": { "prereqisite": "sudo xbps-install -y git curl python3" },
-        "root": { "prereqisite": "xbps-install -y git curl python3" }
+        "sudo": { "prereqisite": "sudo xbps-install -y curl python3" },
+        "root": { "prereqisite": "xbps-install -y curl python3" }
     },
     "eopkg": {
-        "sudo": { "prereqisite": "sudo eopkg install -y git curl python3" },
-        "root": { "prereqisite": "eopkg install -y git curl python3" }
+        "sudo": { "prereqisite": "sudo eopkg install -y curl python3" },
+        "root": { "prereqisite": "eopkg install -y curl python3" }
     },
     "emerge": {
-        "sudo": { "prereqisite": "sudo emerge dev-vcs/git net-misc/curl dev-lang/python" },
-        "root": { "prereqisite": "emerge dev-vcs/git net-misc/curl dev-lang/python" }
+        "sudo": { "prereqisite": "sudo emerge dev-vcs/curl dev-lang/python" },
+        "root": { "prereqisite": "emerge dev-vcs/curl dev-lang/python" }
     },
     "nix": {
-        "sudo": { "prereqisite": "nix-env -iA nixpkgs.git nixpkgs.curl nixpkgs.python3" },
-        "root": { "prereqisite": "nix-env -iA nixpkgs.git nixpkgs.curl nixpkgs.python3" }
+        "sudo": { "prereqisite": "nix-env -iA nixpkgs.curl nixpkgs.python3" },
+        "root": { "prereqisite": "nix-env -iA nixpkgs.curl nixpkgs.python3" }
     },
     "guix": {
-        "sudo": { "prereqisite": "guix install git curl python" },
-        "root": { "prereqisite": "guix install git curl python" }
+        "sudo": { "prereqisite": "guix install curl python" },
+        "root": { "prereqisite": "guix install curl python" }
     },
     "pkg": {
-        "sudo": { "prereqisite": "sudo pkg install -y git curl python3" },
-        "root": { "prereqisite": "pkg install -y git curl python3" }
+        "sudo": { "prereqisite": "sudo pkg install -y curl python3" },
+        "root": { "prereqisite": "pkg install -y curl python3" }
     },
     "brew": {
-        "sudo": { "prereqisite": "brew install git curl python3" },
-        "root": { "prereqisite": "brew install git curl python3" }
+        "sudo": { "prereqisite": "brew install curl python3" },
+        "root": { "prereqisite": "brew install curl python3" }
     },
     "snap": {
-        "sudo": { "prereqisite": "sudo snap install git --classic && sudo snap install curl" },
-        "root": { "prereqisite": "snap install git --classic && snap install curl" }
+        "sudo": { "prereqisite": "sudo snap install && sudo snap install curl" },
+        "root": { "prereqisite": "snap install && snap install curl" }
     },
     "winget": {
-        "sudo": { "prereqisite": "winget install -e --id Git.Git && winget install -e --id cURL.cURL && winget install -e --id Python.Python.3.12" },
-        "root": { "prereqisite": "winget install -e --id Git.Git && winget install -e --id cURL.cURL && winget install -e --id Python.Python.3.12" }
+        "sudo": { "prereqisite": "winget install -e --id cURL.cURL && winget install -e --id Python.Python.3.12" },
+        "root": { "prereqisite": "winget install -e --id cURL.cURL && winget install -e --id Python.Python.3.12" }
     },
     "choco": {
         "sudo": { "prereqisite": "choco install -y git curl python3" },
