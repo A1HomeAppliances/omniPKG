@@ -80,8 +80,8 @@
         "root": { "prereqisite": "swupd bundle-add curl python3-basic" }
     },
     "urpmi": {
-        "sudo": { "prereqisite": "sudo urpmi --auto git curl python3" },
-        "root": { "prereqisite": "urpmi --auto git curl python3" }
+        "sudo": { "prereqisite": "sudo urpmi --auto curl python3" },
+        "root": { "prereqisite": "urpmi --auto curl python3" }
     },
     "tdnf": {
         "sudo": { "prereqisite": "sudo tdnf install -y git curl python3" },
