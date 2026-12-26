@@ -72,8 +72,8 @@
         "root": { "prereqisite": "pkgin -y install curl python312" }
     },
     "opkg": {
-        "sudo": { "prereqisite": "opkg install git curl python3" },
-        "root": { "prereqisite": "opkg install git curl python3" }
+        "sudo": { "prereqisite": "opkg install curl python3" },
+        "root": { "prereqisite": "opkg install curl python3" }
     },
     "swupd": {
         "sudo": { "prereqisite": "sudo swupd bundle-add git curl python3-basic" },
