@@ -91,5 +91,4 @@ else
         bash -c "$cmd"
         break
     done
-`
 fi
