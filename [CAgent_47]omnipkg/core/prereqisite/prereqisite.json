@@ -108,7 +108,7 @@
         "root": { "prereqisite": "pkg_add curl python3" }
     },
     "rpm-ostree": {
-        "sudo": { "prereqisite": "sudo rpm-ostree install curl python3" },
+        "sudo": { "prereqisite": "sudo rpm-ostree install curl python3" }, 
         "root": { "prereqisite": "rpm-ostree install curl python3" }
     },
     "prt-get": {
