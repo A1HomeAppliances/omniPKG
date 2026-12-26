@@ -16,7 +16,7 @@ if ! command -v git &> /dev/null; then
         sudo pacman -S git
     fi
 else
-    echo "git installed on your device"
+    echo "git installed on your device" 
 fi
 
 if ! command -v jq &> /dev/null; then
