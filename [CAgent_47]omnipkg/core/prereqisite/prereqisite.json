@@ -76,8 +76,8 @@
         "root": { "prereqisite": "opkg install curl python3" }
     },
     "swupd": {
-        "sudo": { "prereqisite": "sudo swupd bundle-add git curl python3-basic" },
-        "root": { "prereqisite": "swupd bundle-add git curl python3-basic" }
+        "sudo": { "prereqisite": "sudo swupd bundle-add curl python3-basic" },
+        "root": { "prereqisite": "swupd bundle-add curl python3-basic" }
     },
     "urpmi": {
         "sudo": { "prereqisite": "sudo urpmi --auto git curl python3" },
