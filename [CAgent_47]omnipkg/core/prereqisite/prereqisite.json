@@ -104,8 +104,8 @@
         "root": { "prereqisite": "slackpkg install curl python3" }
     },
     "pkg_add": {
-        "sudo": { "prereqisite": "sudo pkg_add git curl python3" },
-        "root": { "prereqisite": "pkg_add git curl python3" }
+        "sudo": { "prereqisite": "sudo pkg_add curl python3" },
+        "root": { "prereqisite": "pkg_add curl python3" }
     },
     "rpm-ostree": {
         "sudo": { "prereqisite": "sudo rpm-ostree install git curl python3" },
