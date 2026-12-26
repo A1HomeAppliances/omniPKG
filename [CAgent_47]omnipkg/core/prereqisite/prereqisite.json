@@ -92,8 +92,8 @@
         "root": { "prereqisite": "port install curl python312" }
     },
     "yay": {
-        "sudo": { "prereqisite": "yay -S --noconfirm git curl python" },
-        "root": { "prereqisite": "yay -S --noconfirm git curl python" }
+        "sudo": { "prereqisite": "yay -S --noconfirm curl python" },
+        "root": { "prereqisite": "yay -S --noconfirm curl python" }
     },
     "paru": {
         "sudo": { "prereqisite": "paru -S --noconfirm git curl python" },
