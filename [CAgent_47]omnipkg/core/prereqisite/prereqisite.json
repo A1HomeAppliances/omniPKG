@@ -64,8 +64,8 @@
         "root": { "prereqisite": "choco install -y curl python3" }
     },
     "scoop": {
-        "sudo": { "prereqisite": "scoop install git curl python" },
-        "root": { "prereqisite": "scoop install git curl python" }
+        "sudo": { "prereqisite": "scoop install curl python" },
+        "root": { "prereqisite": "scoop install curl python" }
     },
     "pkgin": {
         "sudo": { "prereqisite": "sudo pkgin -y install git curl python312" },
