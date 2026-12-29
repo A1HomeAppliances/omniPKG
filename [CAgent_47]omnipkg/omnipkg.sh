@@ -6,11 +6,6 @@ chmod +x core/prereqisite/prereqisite.sh
 ./core/prereqisite/prereqisite.sh
 sleep 2
 
-if ! command -v python3 &> /dev/null; then
-    echo "python3 Not installed"
-    exit 1
-fi
-
 # Colors
 # shellcheck disable=SC2034
 RED=$(tput setaf 1)
